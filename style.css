@@ -49,6 +49,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg);
@@ -56,6 +57,98 @@ body {
   font-size: 1rem;
   line-height: 1.65;
   overflow-x: hidden;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lapisan garis arsitektural vertikal & cahaya garis halus bergerak pelan */
+.ambient-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.ambient-lines__rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(245, 242, 235, 0.04);
+}
+
+.ambient-lines__rail--left {
+  left: clamp(0.5rem, 1.8vw, 1.15rem);
+}
+
+.ambient-lines__rail--center {
+  left: 50%;
+}
+
+.ambient-lines__rail--right {
+  right: clamp(0.5rem, 1.8vw, 1.15rem);
+}
+
+.ambient-lines__beam {
+  position: absolute;
+  left: 0;
+  top: -160px;
+  width: 1px;
+  height: 140px;
+  background-color: var(--accent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ambient-lines__beam--a {
+  animation: beam-glide 15s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ambient-lines__beam--b {
+  height: 110px;
+  animation: beam-glide 21s cubic-bezier(0.37, 0, 0.63, 1) 5.5s infinite;
+}
+
+.ambient-lines__beam--c {
+  height: 125px;
+  animation: beam-glide 18s cubic-bezier(0.37, 0, 0.63, 1) 10.5s infinite;
+}
+
+@keyframes beam-glide {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.42;
+  }
+  78% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(0, calc(100vh + 220px), 0);
+    opacity: 0;
+  }
+}
+
+/* Benang emas halus di sisi kiri yang mengikuti posisi scroll */
+.ambient-lines__thread {
+  position: absolute;
+  left: clamp(0.5rem, 1.8vw, 1.15rem);
+  top: 0;
+  width: 1px;
+  height: 72px;
+  background-color: var(--accent);
+  opacity: 0.55;
+  transform: translate3d(0, 68px, 0);
+  will-change: transform;
 }
 
 ::selection {
@@ -375,11 +468,42 @@ html:not(.js-ready) .section--bordered::before {
 
 /* Panel diagram alur gelap mewah (terinspirasi presisi garis halus & kartu 28 sachet) */
 .rx-panel {
+  position: relative;
+  overflow: hidden;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: clamp(1.35rem, 2.6vw, 1.85rem);
   transition: border-color 0.45s var(--ease-out);
+}
+
+.rx-panel__scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34%;
+  height: 1px;
+  background-color: var(--accent);
+  opacity: 0.65;
+  animation: top-edge-sweep 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes top-edge-sweep {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(340%, 0, 0);
+    opacity: 0;
+  }
 }
 
 .rx-panel:hover {
@@ -507,14 +631,48 @@ html:not(.js-ready) .section--bordered::before {
 
 .rx-path--primary {
   color: var(--accent);
+  opacity: 0.48;
+}
+
+.rx-path--flow {
+  color: var(--accent);
+  opacity: 0.95;
+  animation: path-flow-primary 4.2s linear infinite;
 }
 
 .rx-path--muted {
   color: var(--border-strong);
 }
 
+.rx-path--drift {
+  animation: path-drift-muted 7.5s linear infinite;
+}
+
+@keyframes path-flow-primary {
+  from {
+    stroke-dashoffset: 110;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes path-drift-muted {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .rx-pulse-dot {
   color: var(--accent);
+}
+
+.rx-pulse-dot--guard {
+  color: var(--text-secondary);
+  opacity: 0.55;
 }
 
 .rx-flow.is-hover-guard .rx-path--muted {
@@ -783,6 +941,8 @@ html:not(.js-ready) .section--bordered::before {
 
 /* Kotak penekanan mewah La Roche-Posay / L'Oréal */
 .loreal-callout {
+  position: relative;
+  overflow: hidden;
   background-color: var(--surface-elevated);
   border: 1px solid var(--accent-border);
   color: var(--text);
@@ -792,6 +952,19 @@ html:not(.js-ready) .section--bordered::before {
   grid-template-columns: 3px minmax(0, 1fr);
   gap: 1.5rem;
   align-items: stretch;
+}
+
+.loreal-callout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28%;
+  height: 1px;
+  background-color: var(--accent);
+  opacity: 0.7;
+  animation: top-edge-sweep 11s cubic-bezier(0.45, 0, 0.55, 1) 2s infinite;
+  pointer-events: none;
 }
 
 .loreal-callout__marker {
@@ -889,9 +1062,48 @@ html:not(.js-ready) .section--bordered::before {
 }
 
 .step-card__line {
+  position: relative;
+  overflow: hidden;
   flex: 1;
   height: 1px;
   background-color: var(--border);
+}
+
+.step-card__line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36%;
+  height: 100%;
+  background-color: var(--accent);
+  opacity: 0.75;
+  animation: step-line-glide 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.step-card:nth-child(2) .step-card__line::after {
+  animation-delay: 1.8s;
+}
+
+.step-card:nth-child(3) .step-card__line::after {
+  animation-delay: 3.6s;
+}
+
+@keyframes step-line-glide {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(320%, 0, 0);
+    opacity: 0;
+  }
 }
 
 .step-card__title {
@@ -1171,11 +1383,26 @@ html:not(.js-ready) .section--bordered::before {
 
 /* 7. PRODUK YANG TAHU KAPAN HARUS MENOLAK */
 .refusal__box {
+  position: relative;
+  overflow: hidden;
   max-width: 840px;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: clamp(2.15rem, 4.8vw, 3.75rem);
+}
+
+.refusal__box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24%;
+  height: 1px;
+  background-color: var(--accent);
+  opacity: 0.55;
+  animation: top-edge-sweep 12s cubic-bezier(0.45, 0, 0.55, 1) 4s infinite;
+  pointer-events: none;
 }
 
 .refusal__box .section-heading {
@@ -1321,8 +1548,19 @@ html.js-ready .reveal.is-visible {
   }
 
   .rx-status-dot,
-  .rx-pulse-dot {
+  .rx-pulse-dot,
+  .ambient-lines__beam,
+  .rx-panel__scanline,
+  .rx-path--flow,
+  .rx-path--drift,
+  .loreal-callout::before,
+  .refusal__box::before,
+  .step-card__line::after {
     animation: none;
+  }
+
+  .ambient-lines__beam,
+  .rx-pulse-dot {
     display: none;
   }
 

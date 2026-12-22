@@ -10,6 +10,20 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <!-- Lapisan garis arsitektural halus yang bergerak pelan di latar belakang -->
+  <div class="ambient-lines" aria-hidden="true">
+    <div class="ambient-lines__rail ambient-lines__rail--left">
+      <span class="ambient-lines__beam ambient-lines__beam--a"></span>
+    </div>
+    <div class="ambient-lines__rail ambient-lines__rail--center">
+      <span class="ambient-lines__beam ambient-lines__beam--b"></span>
+    </div>
+    <div class="ambient-lines__rail ambient-lines__rail--right">
+      <span class="ambient-lines__beam ambient-lines__beam--c"></span>
+    </div>
+    <div class="ambient-lines__thread" id="scrollThread"></div>
+  </div>
+
   <!-- Garis progres baca tipis di bagian paling atas -->
   <div class="reading-progress" aria-hidden="true">
     <div class="reading-progress__bar" id="readingProgress"></div>
@@ -65,6 +79,7 @@
         <!-- Diagram konsep alur resep kedua (bersih, interaktif halus, tanpa angka tambahan) -->
         <div class="hero__diagram reveal" data-delay="140" aria-label="Alur konsep resep kedua PRESCRIPT">
           <div class="rx-panel" data-parallax="14">
+            <div class="rx-panel__scanline" aria-hidden="true"></div>
             <div class="rx-panel__header">
               <span class="rx-panel__title">Meja Apotek &middot; Hari Pertama</span>
               <span class="rx-panel__status">
@@ -83,10 +98,16 @@
               <div class="rx-connector" aria-hidden="true">
                 <svg viewBox="0 0 80 120" fill="none" preserveAspectRatio="none">
                   <path id="rxPathPrimary" d="M0 60 C 36 60, 36 26, 78 26" stroke="currentColor" stroke-width="1.35" class="rx-path rx-path--primary"/>
-                  <path id="rxPathGuard" d="M0 60 C 36 60, 36 94, 78 94" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" class="rx-path rx-path--muted"/>
+                  <path d="M0 60 C 36 60, 36 26, 78 26" stroke="currentColor" stroke-width="1.4" stroke-dasharray="14 96" class="rx-path rx-path--flow"/>
+                  <path id="rxPathGuard" d="M0 60 C 36 60, 36 94, 78 94" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" class="rx-path rx-path--muted rx-path--drift"/>
                   <circle r="2.6" fill="currentColor" class="rx-pulse-dot">
-                    <animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                    <animateMotion dur="4.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
                       <mpath href="#rxPathPrimary"/>
+                    </animateMotion>
+                  </circle>
+                  <circle r="1.8" fill="currentColor" class="rx-pulse-dot rx-pulse-dot--guard">
+                    <animateMotion dur="6.4s" begin="1.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                      <mpath href="#rxPathGuard"/>
                     </animateMotion>
                   </circle>
                 </svg>

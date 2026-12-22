@@ -164,8 +164,11 @@ function inisialisasiDiagramHero() {
   if (!grid || !counter) return;
 
   const tombolSachet = Array.from(grid.querySelectorAll('.rx-sachet'));
+  let hariAktif = 3;
+  let dikontrolPengguna = false;
 
   const setHariAktif = (hari) => {
+    hariAktif = hari;
     const labelHari = String(hari).padStart(2, '0');
     counter.textContent = `Hari ${labelHari} dari 28 Sachet`;
     tombolSachet.forEach((btn) => {
@@ -176,8 +179,20 @@ function inisialisasiDiagramHero() {
   };
 
   tombolSachet.forEach((btn) => {
-    btn.addEventListener('click', () => setHariAktif(Number(btn.dataset.day)));
+    btn.addEventListener('click', () => {
+      dikontrolPengguna = true;
+      setHariAktif(Number(btn.dataset.day));
+    });
   });
+
+  // Ritme harian bergerak pelan secara otomatis sebelum disentuh pengguna
+  if (!reduceMotion) {
+    setInterval(() => {
+      if (dikontrolPengguna || document.hidden) return;
+      const berikutnya = hariAktif >= 7 ? 1 : hariAktif + 1;
+      setHariAktif(berikutnya);
+    }, 2600);
+  }
 }
 
 // Koreografi scroll halus: reveal, garis pembatas, hitungan angka, nav aktif, dan paralaks tipis
@@ -187,6 +202,7 @@ function inisialisasiScrollHalus() {
   const angkaHitung = document.querySelectorAll('[data-count-to]');
   const barBukti = document.querySelectorAll('#proofChart .compare-bar__fill');
   const bilahProgres = document.getElementById('readingProgress');
+  const benangScroll = document.getElementById('scrollThread');
   const tautanNav = Array.from(document.querySelectorAll('.topbar__nav a[data-nav]'));
   const bagianNav = tautanNav
     .map((a) => ({ link: a, section: document.getElementById(a.dataset.nav) }))
@@ -317,11 +333,16 @@ function inisialisasiScrollHalus() {
   const perbaruiSaatScroll = () => {
     rafScroll = null;
 
-    // Progres baca
+    // Progres baca & benang emas di rel kiri mengikuti scroll
+    const tinggiScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const rasio = tinggiScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / tinggiScroll)) : 0;
     if (bilahProgres) {
-      const tinggiScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const persen = tinggiScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / tinggiScroll) * 100)) : 0;
-      bilahProgres.style.width = `${persen}%`;
+      bilahProgres.style.width = `${rasio * 100}%`;
+    }
+    if (benangScroll) {
+      const jarakRel = Math.max(0, window.innerHeight - 150);
+      const yBenang = 68 + rasio * jarakRel;
+      benangScroll.style.transform = `translate3d(0, ${yBenang.toFixed(1)}px, 0)`;
     }
 
     // Penanda navigasi aktif sesuai bagian yang dibaca
