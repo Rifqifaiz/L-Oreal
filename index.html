@@ -23,10 +23,10 @@
         <span class="brand__name">PRESCRIPT</span>
       </a>
       <nav class="topbar__nav" aria-label="Navigasi bagian">
-        <a href="#masalah">Masalah</a>
-        <a href="#bukti">Bukti Klinis</a>
-        <a href="#cara-kerja">Cara Kerja</a>
-        <a href="#demo">Data Obat</a>
+        <a href="#masalah" data-nav="masalah">Masalah</a>
+        <a href="#bukti" data-nav="bukti">Bukti Klinis</a>
+        <a href="#cara-kerja" data-nav="cara-kerja">Cara Kerja</a>
+        <a href="#demo" data-nav="demo">Data Obat</a>
       </nav>
       <div class="topbar__tag">
         <span class="topbar__tag-dot" aria-hidden="true"></span>
@@ -62,15 +62,18 @@
           </div>
         </div>
 
-        <!-- Diagram konsep alur resep kedua (bersih, tanpa angka tambahan) -->
-        <div class="hero__diagram reveal" data-delay="120" aria-label="Alur konsep resep kedua PRESCRIPT">
-          <div class="rx-panel">
+        <!-- Diagram konsep alur resep kedua (bersih, interaktif halus, tanpa angka tambahan) -->
+        <div class="hero__diagram reveal" data-delay="140" aria-label="Alur konsep resep kedua PRESCRIPT">
+          <div class="rx-panel" data-parallax="14">
             <div class="rx-panel__header">
               <span class="rx-panel__title">Meja Apotek &middot; Hari Pertama</span>
-              <span class="rx-panel__status">Pendamping Aktif</span>
+              <span class="rx-panel__status">
+                <span class="rx-status-dot" aria-hidden="true"></span>
+                Pendamping Aktif
+              </span>
             </div>
 
-            <div class="rx-flow">
+            <div class="rx-flow" id="rxFlow">
               <div class="rx-node rx-node--input">
                 <span class="rx-node__kicker">Resep Pertama</span>
                 <strong class="rx-node__title">Obat dari Dokter</strong>
@@ -79,19 +82,24 @@
 
               <div class="rx-connector" aria-hidden="true">
                 <svg viewBox="0 0 80 120" fill="none" preserveAspectRatio="none">
-                  <path d="M0 60 C 36 60, 36 26, 78 26" stroke="currentColor" stroke-width="1.25" class="rx-path rx-path--primary"/>
-                  <path d="M0 60 C 36 60, 36 94, 78 94" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" class="rx-path rx-path--muted"/>
+                  <path id="rxPathPrimary" d="M0 60 C 36 60, 36 26, 78 26" stroke="currentColor" stroke-width="1.35" class="rx-path rx-path--primary"/>
+                  <path id="rxPathGuard" d="M0 60 C 36 60, 36 94, 78 94" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" class="rx-path rx-path--muted"/>
+                  <circle r="2.6" fill="currentColor" class="rx-pulse-dot">
+                    <animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                      <mpath href="#rxPathPrimary"/>
+                    </animateMotion>
+                  </circle>
                 </svg>
               </div>
 
               <div class="rx-branches">
-                <div class="rx-node rx-node--active">
+                <div class="rx-node rx-node--active" data-branch="primary">
                   <span class="rx-node__kicker">Resep Kedua</span>
                   <strong class="rx-node__title">Kartu 28 Sachet Kulit</strong>
                   <span class="rx-node__sub">Dipakai sejak hari pertama</span>
                 </div>
 
-                <div class="rx-node rx-node--guard">
+                <div class="rx-node rx-node--guard" data-branch="guard">
                   <span class="rx-node__kicker">Bila Berisiko Berat</span>
                   <strong class="rx-node__title">Berhenti &amp; Rujuk Dokter</strong>
                   <span class="rx-node__sub">Menolak menjual pelembap</span>
@@ -99,16 +107,40 @@
               </div>
             </div>
 
-            <div class="rx-sachet-strip" aria-hidden="true">
+            <div class="rx-sachet-strip">
               <div class="rx-sachet-strip__head">
                 <span>Kartu Pendamping Harian</span>
-                <span>28 Sachet Bernomor</span>
+                <span id="sachetCounter">Hari 03 dari 28 Sachet</span>
               </div>
-              <div class="rx-sachet-grid">
-                <span class="is-filled">01</span><span class="is-filled">02</span><span class="is-filled">03</span><span>04</span><span>05</span><span>06</span><span>07</span>
-                <span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
-                <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-                <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+              <div class="rx-sachet-grid" id="sachetGrid" role="group" aria-label="Simulasi 28 sachet bernomor">
+                <button type="button" class="rx-sachet is-filled" data-day="1">01</button>
+                <button type="button" class="rx-sachet is-filled" data-day="2">02</button>
+                <button type="button" class="rx-sachet is-filled is-current" data-day="3">03</button>
+                <button type="button" class="rx-sachet" data-day="4">04</button>
+                <button type="button" class="rx-sachet" data-day="5">05</button>
+                <button type="button" class="rx-sachet" data-day="6">06</button>
+                <button type="button" class="rx-sachet" data-day="7">07</button>
+                <button type="button" class="rx-sachet" data-day="8">08</button>
+                <button type="button" class="rx-sachet" data-day="9">09</button>
+                <button type="button" class="rx-sachet" data-day="10">10</button>
+                <button type="button" class="rx-sachet" data-day="11">11</button>
+                <button type="button" class="rx-sachet" data-day="12">12</button>
+                <button type="button" class="rx-sachet" data-day="13">13</button>
+                <button type="button" class="rx-sachet" data-day="14">14</button>
+                <button type="button" class="rx-sachet" data-day="15">15</button>
+                <button type="button" class="rx-sachet" data-day="16">16</button>
+                <button type="button" class="rx-sachet" data-day="17">17</button>
+                <button type="button" class="rx-sachet" data-day="18">18</button>
+                <button type="button" class="rx-sachet" data-day="19">19</button>
+                <button type="button" class="rx-sachet" data-day="20">20</button>
+                <button type="button" class="rx-sachet" data-day="21">21</button>
+                <button type="button" class="rx-sachet" data-day="22">22</button>
+                <button type="button" class="rx-sachet" data-day="23">23</button>
+                <button type="button" class="rx-sachet" data-day="24">24</button>
+                <button type="button" class="rx-sachet" data-day="25">25</button>
+                <button type="button" class="rx-sachet" data-day="26">26</button>
+                <button type="button" class="rx-sachet" data-day="27">27</button>
+                <button type="button" class="rx-sachet" data-day="28">28</button>
               </div>
             </div>
           </div>
@@ -153,7 +185,7 @@
         </div>
 
         <div class="scale__center reveal">
-          <div class="scale__big-number">56,6%</div>
+          <div class="scale__big-number" data-parallax="10" data-count-to="56.6" data-count-decimals="1" data-count-suffix="%">56,6%</div>
           <p class="scale__explanation">
             Dari <strong>26.312</strong> label obat resep minum yang kami periksa,
             lebih dari separuhnya mencantumkan efek samping ke kulit atau rambut.
@@ -163,17 +195,17 @@
 
         <div class="scale__cards">
           <article class="stat-box reveal" data-delay="0">
-            <div class="stat-box__number">41,2%</div>
+            <div class="stat-box__number" data-count-to="41.2" data-count-decimals="1" data-count-suffix="%">41,2%</div>
             <p class="stat-box__desc">mencantumkan masalah rambut</p>
           </article>
 
-          <article class="stat-box reveal" data-delay="80">
-            <div class="stat-box__number">34,2%</div>
+          <article class="stat-box reveal" data-delay="90">
+            <div class="stat-box__number" data-count-to="34.2" data-count-decimals="1" data-count-suffix="%">34,2%</div>
             <p class="stat-box__desc">mencantumkan kulit jadi sensitif terhadap matahari</p>
           </article>
 
-          <article class="stat-box reveal" data-delay="160">
-            <div class="stat-box__number">570</div>
+          <article class="stat-box reveal" data-delay="180">
+            <div class="stat-box__number" data-count-to="570" data-count-decimals="0" data-count-suffix="">570</div>
             <p class="stat-box__desc">jenis bahan obat yang membawa masalah kulit</p>
           </article>
         </div>
@@ -206,7 +238,7 @@
             <div class="compare-bar">
               <div class="compare-bar__header">
                 <span class="compare-bar__label">Tanpa perawatan sejak awal</span>
-                <span class="compare-bar__value">75%</span>
+                <span class="compare-bar__value" data-count-to="75" data-count-decimals="0" data-count-suffix="%">75%</span>
               </div>
               <div class="compare-bar__track">
                 <div class="compare-bar__fill compare-bar__fill--neutral" data-width="75"></div>
@@ -216,7 +248,7 @@
             <div class="compare-bar">
               <div class="compare-bar__header">
                 <span class="compare-bar__label compare-bar__label--accent">Dengan perawatan sejak awal</span>
-                <span class="compare-bar__value compare-bar__value--accent">42%</span>
+                <span class="compare-bar__value compare-bar__value--accent" data-count-to="42" data-count-decimals="0" data-count-suffix="%">42%</span>
               </div>
               <div class="compare-bar__track">
                 <div class="compare-bar__fill compare-bar__fill--accent" data-width="42"></div>
@@ -323,13 +355,17 @@
               </div>
             </div>
 
-            <!-- Peringatan merah HANYA bila bahaya: true -->
-            <div class="danger-alert" id="dangerAlert" role="alert" hidden>
-              <div class="danger-alert__icon" aria-hidden="true">!</div>
-              <p class="danger-alert__text">
-                Obat ini membawa laporan reaksi kulit berat. Perawatan kulit tidak menangani
-                kondisi ini. Pasien harus langsung ke dokter.
-              </p>
+            <!-- Peringatan merah HANYA bila bahaya: true (terbuka/tertutup halus) -->
+            <div class="danger-alert-wrap" id="dangerAlertWrap" aria-hidden="true">
+              <div class="danger-alert-inner">
+                <div class="danger-alert" id="dangerAlert" role="alert">
+                  <div class="danger-alert__icon" aria-hidden="true">!</div>
+                  <p class="danger-alert__text">
+                    Obat ini membawa laporan reaksi kulit berat. Perawatan kulit tidak menangani
+                    kondisi ini. Pasien harus langsung ke dokter.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div class="demo__list-head">

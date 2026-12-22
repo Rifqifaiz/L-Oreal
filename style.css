@@ -28,7 +28,8 @@
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --container: 1120px;
 }
 
@@ -145,12 +146,33 @@ button {
 }
 
 .topbar__nav a {
-  transition: color 0.22s var(--ease-out);
+  position: relative;
+  padding: 0.35rem 0;
+  transition: color 0.28s var(--ease-out);
+}
+
+.topbar__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-out);
 }
 
 .topbar__nav a:hover,
-.topbar__nav a:focus-visible {
+.topbar__nav a:focus-visible,
+.topbar__nav a.is-active {
   color: var(--accent);
+}
+
+.topbar__nav a:hover::after,
+.topbar__nav a.is-active::after {
+  transform: scaleX(1);
 }
 
 .topbar__tag {
@@ -176,11 +198,26 @@ button {
 
 /* Struktur umum setiap bagian dengan ruang kosong lapang */
 .section {
+  position: relative;
   padding: clamp(5rem, 10.5vw, 8.75rem) 0;
 }
 
-.section--bordered {
-  border-top: 1px solid var(--border);
+.section--bordered::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--border);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.05s var(--ease-out);
+}
+
+.section--bordered.is-section-visible::before,
+html:not(.js-ready) .section--bordered::before {
+  transform: scaleX(1);
 }
 
 .section-meta {
@@ -342,6 +379,11 @@ button {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: clamp(1.35rem, 2.6vw, 1.85rem);
+  transition: border-color 0.45s var(--ease-out);
+}
+
+.rx-panel:hover {
+  border-color: var(--border-strong);
 }
 
 .rx-panel__header {
@@ -359,8 +401,30 @@ button {
 }
 
 .rx-panel__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--accent);
   font-weight: 500;
+}
+
+.rx-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: quiet-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes quiet-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
 }
 
 .rx-flow {
@@ -377,6 +441,12 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.22rem;
+  transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), background-color 0.35s var(--ease-out);
+}
+
+.rx-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
 }
 
 .rx-node--active {
@@ -431,12 +501,29 @@ button {
   overflow: visible;
 }
 
+.rx-path {
+  transition: opacity 0.35s var(--ease-out), stroke-width 0.35s var(--ease-out);
+}
+
 .rx-path--primary {
   color: var(--accent);
 }
 
 .rx-path--muted {
   color: var(--border-strong);
+}
+
+.rx-pulse-dot {
+  color: var(--accent);
+}
+
+.rx-flow.is-hover-guard .rx-path--muted {
+  color: var(--text-secondary);
+  stroke-width: 1.6;
+}
+
+.rx-flow.is-hover-guard .rx-path--primary {
+  opacity: 0.45;
 }
 
 .rx-sachet-strip {
@@ -461,11 +548,13 @@ button {
   gap: 0.35rem;
 }
 
-.rx-sachet-grid span {
+.rx-sachet {
+  appearance: none;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 28px;
+  padding: 0;
   border-radius: 6px;
   border: 1px solid var(--border);
   background-color: var(--bg);
@@ -473,13 +562,27 @@ button {
   font-size: 0.67rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out), color 0.28s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
-.rx-sachet-grid span.is-filled {
+.rx-sachet:hover,
+.rx-sachet:focus-visible {
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.rx-sachet.is-filled {
   background-color: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
+}
+
+.rx-sachet.is-current {
+  border-color: var(--text);
 }
 
 /* 2. MASALAH — CERITA SARI */
@@ -563,6 +666,14 @@ button {
   flex-direction: column;
   justify-content: space-between;
   gap: 0.9rem;
+  transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+}
+
+.stat-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  border-top-color: var(--accent);
+  background-color: var(--surface-elevated);
 }
 
 .stat-box__number {
@@ -720,6 +831,8 @@ button {
 }
 
 .step-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -727,6 +840,30 @@ button {
   display: flex;
   flex-direction: column;
   gap: 1.05rem;
+  transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+}
+
+.step-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  background-color: var(--surface-elevated);
+}
+
+.step-card:hover::after {
+  transform: scaleX(1);
 }
 
 .step-card__top {
@@ -859,6 +996,12 @@ button {
   padding-bottom: 1.65rem;
   margin-bottom: 1.65rem;
   border-bottom: 1px solid var(--border);
+  transition: opacity 0.28s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.demo__drug-head.is-switching {
+  opacity: 0.45;
+  transform: translateY(4px);
 }
 
 .demo__for-label {
@@ -898,22 +1041,37 @@ button {
   color: var(--text-muted);
 }
 
-/* Peringatan MERAH (#B42318) HANYA untuk reaksi kulit berat */
+/* Peringatan MERAH (#B42318) HANYA untuk reaksi kulit berat — membuka/menutup halus */
+.danger-alert-wrap {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-bottom: 0;
+  transform: translateY(-6px);
+  transition: max-height 0.45s var(--ease-out), opacity 0.35s var(--ease-out), margin-bottom 0.45s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.danger-alert-wrap.is-open {
+  max-height: 240px;
+  opacity: 1;
+  margin-bottom: 1.8rem;
+  transform: translateY(0);
+}
+
+.danger-alert-inner {
+  display: block;
+}
+
 .danger-alert {
   display: flex;
   align-items: flex-start;
   gap: 0.95rem;
   padding: 1.15rem 1.35rem;
-  margin-bottom: 1.8rem;
   border: 1px solid var(--danger);
   border-left: 4px solid var(--danger);
   border-radius: 12px;
   background-color: var(--danger-bg);
   color: var(--danger-text);
-}
-
-.danger-alert[hidden] {
-  display: none;
 }
 
 .danger-alert__icon {
@@ -960,6 +1118,18 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  margin: 0 -0.5rem;
+  border-radius: 8px;
+  transition: background-color 0.25s var(--ease-out);
+}
+
+.effect-row:hover {
+  background-color: rgba(245, 242, 235, 0.03);
+}
+
+.effect-row:hover .effect-row__bar {
+  background-color: var(--accent-hover);
 }
 
 .effect-row__meta {
@@ -1051,6 +1221,13 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+}
+
+.biz-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  background-color: var(--surface-elevated);
 }
 
 .biz-card--featured {
@@ -1117,8 +1294,8 @@ button {
 /* Animasi muncul halus saat di-scroll */
 html.js-ready .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+  transform: translateY(22px);
+  transition: opacity 0.85s var(--ease-out), transform 0.9s var(--ease-out);
   will-change: opacity, transform;
 }
 
@@ -1138,8 +1315,20 @@ html.js-ready .reveal.is-visible {
     transition: none;
   }
 
+  .section--bordered::before {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .rx-status-dot,
+  .rx-pulse-dot {
+    animation: none;
+    display: none;
+  }
+
   .compare-bar__fill,
-  .effect-row__bar {
+  .effect-row__bar,
+  .danger-alert-wrap {
     transition: none;
   }
 }
@@ -1203,7 +1392,7 @@ html.js-ready .reveal.is-visible {
     gap: 0.25rem;
   }
 
-  .rx-sachet-grid span {
+  .rx-sachet {
     height: 24px;
     font-size: 0.62rem;
   }
