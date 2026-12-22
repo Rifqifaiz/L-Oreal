@@ -1,0 +1,109 @@
+[
+  {
+    "nama": "Isotretinoin",
+    "untuk": "Jerawat berat",
+    "laporan": 16561,
+    "bahaya": false,
+    "efek": [
+      ["Kulit kering", 590],
+      ["Bibir kering", 323],
+      ["Ruam", 235],
+      ["Radang bibir", 225],
+      ["Rambut rontok", 202],
+      ["Kulit sangat kering", 152]
+    ]
+  },
+  {
+    "nama": "Doksisiklin",
+    "untuk": "Infeksi dan jerawat",
+    "laporan": 74190,
+    "bahaya": false,
+    "efek": [
+      ["Ruam", 4499],
+      ["Gatal", 3177],
+      ["Rambut rontok", 1973],
+      ["Biduran", 1967],
+      ["Lepuh", 1559],
+      ["Kemerahan", 1192]
+    ]
+  },
+  {
+    "nama": "Kapesitabin",
+    "untuk": "Kemoterapi minum",
+    "laporan": 63676,
+    "bahaya": false,
+    "efek": [
+      ["Sindrom tangan-kaki", 4450],
+      ["Ruam", 1321],
+      ["Kemerahan", 781],
+      ["Kulit mengelupas", 719],
+      ["Kulit kering", 610],
+      ["Rambut rontok", 598]
+    ]
+  },
+  {
+    "nama": "Hidroklorotiazid",
+    "untuk": "Darah tinggi",
+    "laporan": 219068,
+    "bahaya": true,
+    "efek": [
+      ["Gatal", 6637],
+      ["Ruam", 5875],
+      ["Rambut rontok", 3716],
+      ["Kemerahan", 2800],
+      ["Pembengkakan wajah", 2154],
+      ["Biduran", 2108]
+    ]
+  },
+  {
+    "nama": "Karbamazepin",
+    "untuk": "Epilepsi",
+    "laporan": 38282,
+    "bahaya": true,
+    "efek": [
+      ["Ruam", 1273],
+      ["Gatal", 679],
+      ["Sindrom Stevens-Johnson", 583],
+      ["Nekrolisis epidermal toksik", 459],
+      ["Kemerahan", 428]
+    ]
+  },
+  {
+    "nama": "Alopurinol",
+    "untuk": "Asam urat",
+    "laporan": 162751,
+    "bahaya": true,
+    "efek": [
+      ["Ruam", 4529],
+      ["Gatal", 3748],
+      ["Kemerahan", 1838],
+      ["Nekrolisis epidermal toksik", 1261]
+    ]
+  },
+  {
+    "nama": "Metformin",
+    "untuk": "Diabetes tipe 2",
+    "laporan": 439314,
+    "bahaya": false,
+    "efek": [
+      ["Gatal", 8921],
+      ["Ruam", 8674],
+      ["Rambut rontok", 4746],
+      ["Kemerahan", 3842],
+      ["Biduran", 3562]
+    ]
+  },
+  {
+    "nama": "Tamoksifen",
+    "untuk": "Kanker payudara",
+    "laporan": 23025,
+    "bahaya": false,
+    "efek": [
+      ["Rambut rontok", 1644],
+      ["Ruam", 545],
+      ["Tekstur rambut berubah", 502],
+      ["Warna rambut berubah", 491],
+      ["Gatal", 435]
+    ]
+  }
+]

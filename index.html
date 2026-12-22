@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRESCRIPT — Setiap resep obat butuh resep kedua</title>
+  <meta name="description" content="Konsep inovasi L'Oréal Brandstorm 2027: menyiapkan perawatan kulit pendamping sejak hari pertama pasien menebus resep obat.">
+  <script>document.documentElement.classList.add('js-ready');</script>
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Garis progres baca tipis di bagian paling atas -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="readingProgress"></div>
+  </div>
+
+  <!-- Bilah atas minimalis bergaya etiket farmasi -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#hero" class="brand" aria-label="PRESCRIPT">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">PRESCRIPT</span>
+      </a>
+      <nav class="topbar__nav" aria-label="Navigasi bagian">
+        <a href="#masalah">Masalah</a>
+        <a href="#bukti">Bukti Klinis</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#demo">Data Obat</a>
+      </nav>
+      <div class="topbar__tag">
+        <span class="topbar__tag-dot" aria-hidden="true"></span>
+        <span>L'Oréal Brandstorm 2027</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="section hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy reveal">
+          <div class="pill-tag">
+            <span class="pill-tag__dot" aria-hidden="true"></span>
+            <span>AI untuk Kesehatan Kulit &middot; Konsep Inovasi</span>
+          </div>
+
+          <h1 class="hero__title">PRESCRIPT</h1>
+
+          <p class="hero__tagline">
+            Setiap resep obat butuh <em>resep kedua.</em>
+          </p>
+
+          <p class="hero__lead">
+            Saat Anda menebus obat, tidak ada yang menyiapkan kulit Anda untuk
+            efek sampingnya. Kami menyiapkannya.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#masalah" class="btn-primary">Baca ceritanya</a>
+            <a href="#demo" class="btn-secondary">Lihat data 8 obat</a>
+          </div>
+        </div>
+
+        <!-- Diagram konsep alur resep kedua (bersih, tanpa angka tambahan) -->
+        <div class="hero__diagram reveal" data-delay="120" aria-label="Alur konsep resep kedua PRESCRIPT">
+          <div class="rx-panel">
+            <div class="rx-panel__header">
+              <span class="rx-panel__title">Meja Apotek &middot; Hari Pertama</span>
+              <span class="rx-panel__status">Pendamping Aktif</span>
+            </div>
+
+            <div class="rx-flow">
+              <div class="rx-node rx-node--input">
+                <span class="rx-node__kicker">Resep Pertama</span>
+                <strong class="rx-node__title">Obat dari Dokter</strong>
+                <span class="rx-node__sub">Dipindai oleh apoteker</span>
+              </div>
+
+              <div class="rx-connector" aria-hidden="true">
+                <svg viewBox="0 0 80 120" fill="none" preserveAspectRatio="none">
+                  <path d="M0 60 C 36 60, 36 26, 78 26" stroke="currentColor" stroke-width="1.25" class="rx-path rx-path--primary"/>
+                  <path d="M0 60 C 36 60, 36 94, 78 94" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" class="rx-path rx-path--muted"/>
+                </svg>
+              </div>
+
+              <div class="rx-branches">
+                <div class="rx-node rx-node--active">
+                  <span class="rx-node__kicker">Resep Kedua</span>
+                  <strong class="rx-node__title">Kartu 28 Sachet Kulit</strong>
+                  <span class="rx-node__sub">Dipakai sejak hari pertama</span>
+                </div>
+
+                <div class="rx-node rx-node--guard">
+                  <span class="rx-node__kicker">Bila Berisiko Berat</span>
+                  <strong class="rx-node__title">Berhenti &amp; Rujuk Dokter</strong>
+                  <span class="rx-node__sub">Menolak menjual pelembap</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rx-sachet-strip" aria-hidden="true">
+              <div class="rx-sachet-strip__head">
+                <span>Kartu Pendamping Harian</span>
+                <span>28 Sachet Bernomor</span>
+              </div>
+              <div class="rx-sachet-grid">
+                <span class="is-filled">01</span><span class="is-filled">02</span><span class="is-filled">03</span><span>04</span><span>05</span><span>06</span><span>07</span>
+                <span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+                <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MASALAH — MULAI DARI SATU ORANG -->
+    <section class="section section--bordered story" id="masalah">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-meta__dot" aria-hidden="true"></span>
+          <span class="section-meta__label">Masalah &mdash; Mulai dari Satu Orang</span>
+        </div>
+
+        <div class="story__layout">
+          <div class="story__narrative reveal">
+            <p class="story__text">
+              Sari, 19 tahun, dapat obat jerawat yang kuat dari dokter. Minggu kedua,
+              bibirnya pecah-pecah dan kulitnya kering sekali &mdash; dan tidak ada
+              yang memberitahu ini akan terjadi. Minggu ketiga dia berhenti minum obat,
+              lalu jerawatnya kembali.
+            </p>
+          </div>
+
+          <blockquote class="story__punchline reveal" data-delay="100">
+            <p>
+              &ldquo;Obatnya berhasil.<br>
+              <em>Kulitnya yang menyerah duluan.&rdquo;</em>
+            </p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKALA MASALAH -->
+    <section class="section section--bordered scale" id="skala">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-meta__dot" aria-hidden="true"></span>
+          <span class="section-meta__label">Skala Masalah</span>
+        </div>
+
+        <div class="scale__center reveal">
+          <div class="scale__big-number">56,6%</div>
+          <p class="scale__explanation">
+            Dari <strong>26.312</strong> label obat resep minum yang kami periksa,
+            lebih dari separuhnya mencantumkan efek samping ke kulit atau rambut.
+            Hampir tidak ada satu pun yang datang bersama perawatan kulitnya.
+          </p>
+        </div>
+
+        <div class="scale__cards">
+          <article class="stat-box reveal" data-delay="0">
+            <div class="stat-box__number">41,2%</div>
+            <p class="stat-box__desc">mencantumkan masalah rambut</p>
+          </article>
+
+          <article class="stat-box reveal" data-delay="80">
+            <div class="stat-box__number">34,2%</div>
+            <p class="stat-box__desc">mencantumkan kulit jadi sensitif terhadap matahari</p>
+          </article>
+
+          <article class="stat-box reveal" data-delay="160">
+            <div class="stat-box__number">570</div>
+            <p class="stat-box__desc">jenis bahan obat yang membawa masalah kulit</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INI SUDAH TERBUKTI, BUKAN IDE KOSONG -->
+    <section class="section section--bordered proof" id="bukti">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-meta__dot" aria-hidden="true"></span>
+          <span class="section-meta__label">Ini Sudah Terbukti, Bukan Ide Kosong</span>
+        </div>
+
+        <div class="proof__grid">
+          <div class="proof__intro reveal">
+            <h2 class="section-heading">
+              Merawat kulit sejak hari pertama menurunkan masalah kulit serius secara nyata.
+            </h2>
+            <p class="body-large">
+              Di pengobatan kanker, ini sudah dibuktikan lewat uji klinis. Pasien yang
+              diberi perawatan kulit sejak hari pertama, bukan setelah bermasalah,
+              mengalami jauh lebih sedikit gangguan kulit serius.
+            </p>
+          </div>
+
+          <div class="proof__chart-card reveal" data-delay="100" id="proofChart">
+            <div class="proof__chart-title">Pasien yang mengalami gangguan kulit serius</div>
+
+            <div class="compare-bar">
+              <div class="compare-bar__header">
+                <span class="compare-bar__label">Tanpa perawatan sejak awal</span>
+                <span class="compare-bar__value">75%</span>
+              </div>
+              <div class="compare-bar__track">
+                <div class="compare-bar__fill compare-bar__fill--neutral" data-width="75"></div>
+              </div>
+            </div>
+
+            <div class="compare-bar">
+              <div class="compare-bar__header">
+                <span class="compare-bar__label compare-bar__label--accent">Dengan perawatan sejak awal</span>
+                <span class="compare-bar__value compare-bar__value--accent">42%</span>
+              </div>
+              <div class="compare-bar__track">
+                <div class="compare-bar__fill compare-bar__fill--accent" data-width="42"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="loreal-callout reveal" data-delay="140">
+          <div class="loreal-callout__marker" aria-hidden="true"></div>
+          <p class="loreal-callout__text">
+            Pelembap yang dipakai dalam penelitian itu adalah <strong>La Roche-Posay</strong>,
+            merek milik <strong>L&rsquo;Oréal</strong>. Produk mereka sudah ada di dalam
+            penelitian medis kelas dunia. <em>Tapi sistemnya bukan milik mereka.</em>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. CARA KERJANYA — 3 LANGKAH -->
+    <section class="section section--bordered steps" id="cara-kerja">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-meta__dot" aria-hidden="true"></span>
+          <span class="section-meta__label">Cara Kerjanya &mdash; 3 Langkah</span>
+        </div>
+
+        <h2 class="section-heading reveal">
+          Satu alur sederhana, dimulai tepat di meja apotek.
+        </h2>
+
+        <div class="steps__grid">
+          <article class="step-card reveal" data-delay="0">
+            <div class="step-card__top">
+              <span class="step-card__index">Langkah 1</span>
+              <span class="step-card__line" aria-hidden="true"></span>
+            </div>
+            <h3 class="step-card__title">Apoteker memindai resep</h3>
+            <p class="step-card__desc">
+              Sistem mengenali obat apa ini, dan masalah kulit apa yang biasanya
+              ditimbulkannya.
+            </p>
+          </article>
+
+          <article class="step-card reveal" data-delay="90">
+            <div class="step-card__top">
+              <span class="step-card__index">Langkah 2</span>
+              <span class="step-card__line" aria-hidden="true"></span>
+            </div>
+            <h3 class="step-card__title">Pasien pulang membawa dua hal</h3>
+            <p class="step-card__desc">
+              Obatnya, dan satu kartu berisi 28 sachet bernomor. Minum pilnya,
+              oles sachetnya. Satu ritme, satu kartu.
+            </p>
+          </article>
+
+          <article class="step-card reveal" data-delay="180">
+            <div class="step-card__top">
+              <span class="step-card__index">Langkah 3</span>
+              <span class="step-card__line" aria-hidden="true"></span>
+            </div>
+            <h3 class="step-card__title">Aplikasi mengingatkan di hari rawan</h3>
+            <p class="step-card__desc">
+              Kalau ada yang muncul, pasien memotret, apoteker melihat, dan bila
+              perlu dirujuk ke dokter.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DEMO KECIL (SATU-SATUNYA BAGIAN INTERAKTIF) -->
+    <section class="section section--bordered demo" id="demo">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-meta__dot" aria-hidden="true"></span>
+          <span class="section-meta__label">Demo Interaktif</span>
+        </div>
+
+        <div class="demo__header reveal">
+          <h2 class="section-heading">Periksa masalah kulit pada tiap obat</h2>
+          <p class="demo__source-note">
+            Data asli dari 21 juta laporan efek samping obat yang dikumpulkan badan obat Amerika (openFDA).
+          </p>
+        </div>
+
+        <div class="demo__shell reveal" data-delay="80">
+          <!-- Pemilih 8 obat: deretan tombol yang nyaman diklik di laptop maupun disentuh di HP -->
+          <div class="demo__controls">
+            <div class="demo__select-label">Pilih obat untuk melihat laporan efek samping kulitnya:</div>
+            <div class="drug-pills" id="drugPills" role="tablist" aria-label="Daftar 8 obat"></div>
+          </div>
+
+          <!-- Panel hasil obat terpilih -->
+          <div class="demo__stage" id="demoStage" aria-live="polite">
+            <div class="demo__drug-head">
+              <div>
+                <div class="demo__for-label" id="drugPurpose">&mdash;</div>
+                <h3 class="demo__drug-name" id="drugName">Memuat data&hellip;</h3>
+              </div>
+              <div class="demo__reports-box">
+                <span class="demo__reports-num" id="drugReports">0</span>
+                <span class="demo__reports-caption">laporan dianalisis</span>
+              </div>
+            </div>
+
+            <!-- Peringatan merah HANYA bila bahaya: true -->
+            <div class="danger-alert" id="dangerAlert" role="alert" hidden>
+              <div class="danger-alert__icon" aria-hidden="true">!</div>
+              <p class="danger-alert__text">
+                Obat ini membawa laporan reaksi kulit berat. Perawatan kulit tidak menangani
+                kondisi ini. Pasien harus langsung ke dokter.
+              </p>
+            </div>
+
+            <div class="demo__list-head">
+              <span>Masalah kulit yang dilaporkan</span>
+              <span>Jumlah laporan</span>
+            </div>
+
+            <div class="effect-list" id="effectList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRODUK YANG TAHU KAPAN HARUS MENOLAK -->
+    <section class="section section--bordered refusal" id="batas-aman">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-meta__dot" aria-hidden="true"></span>
+          <span class="section-meta__label">Batas Keselamatan</span>
+        </div>
+
+        <div class="refusal__box reveal">
+          <h2 class="section-heading">Produk yang tahu kapan harus menolak</h2>
+          <p class="refusal__body">
+            Sebagian reaksi kulit bukan urusan skincare, melainkan kegawatan. Dua obat
+            dalam demo di atas, karbamazepin dan alopurinol, bisa memicu reaksi kulit
+            yang mengancam nyawa, dan itu lebih sering terjadi pada orang Asia Tenggara.
+            Untuk kasus seperti itu sistem kami berhenti dan merujuk ke dokter, bukan
+            menawarkan pelembap.
+          </p>
+          <p class="refusal__closing">
+            <strong>Produk kami tahu kapan harus menolak menjual.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SIAPA YANG MEMBAYAR -->
+    <section class="section section--bordered business" id="model-bisnis">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-meta__dot" aria-hidden="true"></span>
+          <span class="section-meta__label">Model Bisnis</span>
+        </div>
+
+        <h2 class="section-heading reveal">Siapa yang membayar</h2>
+
+        <div class="business__grid">
+          <article class="biz-card reveal" data-delay="0">
+            <span class="biz-card__role">Konsumen di Apotek</span>
+            <h3 class="biz-card__title">Pasien</h3>
+            <p class="biz-card__desc">
+              Membeli kartu perawatannya di apotek.
+            </p>
+          </article>
+
+          <article class="biz-card reveal" data-delay="90">
+            <span class="biz-card__role">Mitra Layanan</span>
+            <h3 class="biz-card__title">Apotek</h3>
+            <p class="biz-card__desc">
+              Mendapat margin produk dan jasa konsultasi.
+            </p>
+          </article>
+
+          <article class="biz-card biz-card--featured reveal" data-delay="180">
+            <span class="biz-card__role">Peluang Baru bagi L&rsquo;Oréal</span>
+            <h3 class="biz-card__title">Perusahaan obat</h3>
+            <p class="biz-card__desc">
+              Kalau pasien berhenti minum obat karena ruam, perusahaan obat kehilangan
+              pelanggan. Mereka sudah mengeluarkan biaya untuk masalah ini. Selama ini
+              L&rsquo;Oréal tidak kebagian sama sekali.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">PRESCRIPT</div>
+      <p class="footer__disclaimer">
+        Sumber data: openFDA (FAERS dan label obat), diakses Desember 2026. Angka yang
+        ditampilkan adalah sinyal pelaporan, bukan angka kejadian. Prototipe untuk
+        keperluan kompetisi, bukan alat diagnosis dan bukan untuk penggunaan klinis.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
